@@ -3,4 +3,3 @@ export class StatsDto {
   reserve: number;
   cancel: number;
 }
-
