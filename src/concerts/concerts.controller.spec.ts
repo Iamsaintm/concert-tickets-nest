@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException } from '@nestjs/common';
 import { ConcertsController } from './concerts.controller';
 import { ConcertsService } from './concerts.service';
 import { CreateConcertDto } from './dto/create-concert.dto';
-import { NotFoundException } from '@nestjs/common';
 
 describe('ConcertsController', () => {
   let controller: ConcertsController;
@@ -44,29 +44,6 @@ describe('ConcertsController', () => {
       const findAllSpy = jest.spyOn(service, 'findAll');
       controller.findAll();
       expect(findAllSpy).toHaveBeenCalled();
-    });
-  });
-
-  describe('findOne', () => {
-    it('should return a concert when valid id is provided', () => {
-      const concerts = service.findAll();
-      const concert = concerts[0];
-      const result = controller.findOne(concert.id);
-
-      expect(result).toBeDefined();
-      expect(result.id).toBe(concert.id);
-    });
-
-    it('should throw NotFoundException when invalid id is provided', () => {
-      const invalidId = '999';
-      expect(() => controller.findOne(invalidId)).toThrow(NotFoundException);
-    });
-
-    it('should call service.findOne with correct id', () => {
-      const findOneSpy = jest.spyOn(service, 'findOne');
-      const id = '1';
-      controller.findOne(id);
-      expect(findOneSpy).toHaveBeenCalledWith(id);
     });
   });
 

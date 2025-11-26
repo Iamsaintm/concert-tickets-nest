@@ -9,7 +9,7 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ConcertsService } from './concerts.service';
-import type { CreateConcertDto } from './dto/create-concert.dto';
+import { CreateConcertDto } from './dto/create-concert.dto';
 import type { Concert } from './interfaces/concert.interface';
 
 @Controller('api/concerts')
@@ -19,11 +19,6 @@ export class ConcertsController {
   @Get()
   findAll(): Concert[] {
     return this.concertsService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string): Concert {
-    return this.concertsService.findOne(id);
   }
 
   @Post()

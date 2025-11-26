@@ -233,34 +233,6 @@ describe('ReservationsService', () => {
     });
   });
 
-  describe('getReservationsByConcert', () => {
-    it('should return all reservations for a specific concert', () => {
-      const concerts = concertsService.findAll();
-      const concert = concerts[0];
-
-      const createReservationDto1: CreateReservationDto = {
-        concertId: concert.id,
-        username: 'user1',
-        action: RESERVATION_ACTIONS.RESERVE,
-      };
-      service.create(createReservationDto1);
-
-      const createReservationDto2: CreateReservationDto = {
-        concertId: concert.id,
-        username: 'user2',
-        action: RESERVATION_ACTIONS.RESERVE,
-      };
-      service.create(createReservationDto2);
-
-      const reservations = service.getReservationsByConcert(concert.id);
-
-      expect(reservations.length).toBeGreaterThan(0);
-      reservations.forEach((reservation) => {
-        expect(reservation.concertId).toBe(concert.id);
-      });
-    });
-  });
-
   describe('getAllReservations', () => {
     it('should return all reservations', () => {
       const result = service.getAllReservations();
@@ -272,15 +244,6 @@ describe('ReservationsService', () => {
       const testService = new ReservationsService(testConcertsService);
       const result = testService.getAllReservations();
       expect(result).toEqual([]);
-    });
-  });
-
-  describe('getReservationsByConcert', () => {
-    it('should return empty array when concert has no reservations', () => {
-      const concerts = concertsService.findAll();
-      const concert = concerts[0];
-      const result = service.getReservationsByConcert(concert.id);
-      expect(Array.isArray(result)).toBe(true);
     });
   });
 });

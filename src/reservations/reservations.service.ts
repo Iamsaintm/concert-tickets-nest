@@ -104,10 +104,6 @@ export class ReservationsService {
     );
   }
 
-  getReservationsByConcert(concertId: string): Reservation[] {
-    return this.reservations.filter((r) => r.concertId === concertId);
-  }
-
   getAllReservations(): Reservation[] {
     return this.reservations;
   }
